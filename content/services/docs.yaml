@@ -1,0 +1,7 @@
+order: 5
+profiles: [engineering]
+title: { en: "Scientific & Technical Writing", fr: "Rédaction de documents scientifiques" }
+description:
+  en: "Reports and technical documents in LaTeX (Overleaf), Word and PowerPoint."
+  fr: "Rapports et documents techniques en LaTeX (Overleaf), Word et PowerPoint."
+tools: ["Overleaf", "LaTeX", "Word", "PowerPoint"]

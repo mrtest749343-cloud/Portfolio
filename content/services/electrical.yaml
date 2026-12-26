@@ -1,0 +1,7 @@
+order: 1
+profiles: [engineering]
+title: { en: "Electrical Installations & Wiring", fr: "Réalisation et câblage d'installations électriques" }
+description:
+  en: "Wiring diagrams in QElectroTech, circuit simulation in LTspice, then installation and wiring."
+  fr: "Schémas sous QElectroTech, simulation sous LTspice, puis réalisation et câblage."
+tools: ["QElectroTech", "LTspice"]

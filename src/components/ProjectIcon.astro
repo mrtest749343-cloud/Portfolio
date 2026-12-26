@@ -1,0 +1,19 @@
+---
+// Default project logos, drawn for this site: square caps and straight joints like a wiring diagram.
+const { name = 'mark' } = Astro.props;
+const paths = {
+  web: ['M6 12h52v40H6z', 'M6 21h52', 'M12 16.5h4M19 16.5h4', 'M14 30h22M14 37h30M14 44h16'],
+  desktop: ['M6 10h52v34H6z', 'M24 54h16', 'M32 44v10', 'M15 22l7 5-7 5M27 33h12'],
+  motion: ['M10 46c8-26 18-30 22-30s14 4 22 30', 'M32 16v-6', 'M10 46h44', 'M20 52h24'],
+  plc: ['M10 8v48M54 8v48', 'M10 24h12M22 18v12M28 18v12M28 24h8', 'M36 24a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M44 24h10', 'M10 42h18M28 36v12M34 36v12M34 42h20'],
+  drone: ['M24 24h16v16H24z', 'M24 24l-9-9M40 24l9-9M24 40l-9 9M40 40l9 9', 'M7 15a8 3 0 1 0 16 0a8 3 0 1 0 -16 0M41 15a8 3 0 1 0 16 0a8 3 0 1 0 -16 0M7 49a8 3 0 1 0 16 0a8 3 0 1 0 -16 0M41 49a8 3 0 1 0 16 0a8 3 0 1 0 -16 0', 'M32 40v6'],
+  eye: ['M6 32c8-11 17-16 26-16s18 5 26 16c-8 11-17 16-26 16S14 43 6 32z', 'M6 32c8 6 17 9 26 9s18-3 26-9', 'M26 32a6 6 0 0 0 12 0', 'M46 8h8l-8 9h8'],
+  sensor: ['M8 22h30v20H8z', 'M12 32a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M24 32a5 5 0 1 0 10 0a5 5 0 1 0 -10 0', 'M44 24c3 5 3 11 0 16M50 19c5 8 5 18 0 26M56 14c7 11 7 25 0 36', 'M14 42v8M32 42v8'],
+  chip: ['M18 18h28v28H18z', 'M26 18v-8M32 18v-8M38 18v-8M26 46v8M32 46v8M38 46v8M18 26h-8M18 32h-8M18 38h-8M46 26h8M46 32h8M46 38h8', 'M27 27h10v10H27z'],
+  mark: ['M10 32a22 22 0 1 0 44 0a22 22 0 1 0 -44 0', 'M24 32a8 8 0 1 0 16 0a8 8 0 1 0 -16 0'],
+};
+const d = paths[name] ?? paths.mark;
+---
+<svg class="picon" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter">
+  {d.map((p, i) => <path d={p} pathLength="1" style={`--i:${i}`} />)}
+</svg>

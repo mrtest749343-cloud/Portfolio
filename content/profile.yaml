@@ -1,0 +1,63 @@
+# Shared by both versions of the site. Text fields: plain string, or { en: ..., fr: ... }.
+name: "TARNO E. Eben-Ezer"                    # TODO: your full name
+# photo: ./media/photo.jpg             # optional: put the file in content/media/
+location: { en: "Lomé, Togo", fr: "Lomé, Togo" }
+email: "tarnoeben@gmail.com"               # TODO: your email
+# phone: "+228 00 00 00 00"            # optional
+links: []                              # TODO: add real profiles, e.g.
+#  - { label: "LinkedIn", url: "https://www.linkedin.com/in/..." }
+#  - { label: "GitHub", url: "https://github.com/..." }
+
+qualities:
+  - { en: "Competitive", fr: "Compétitif" }
+  - { en: "Inventive", fr: "Inventif" }
+  - { en: "Rigorous", fr: "Rigoureux" }
+  - { en: "Hard-working", fr: "Travailleur" }
+  - { en: "Thrives under pressure", fr: "Capable de travailler sous pression" }
+  - { en: "Cheerful", fr: "Jovial" }
+
+languages:                             # percent = bar length
+  - { name: { en: "French", fr: "Français" }, level: { en: "Advanced", fr: "Avancé" }, percent: 85 }
+  - { name: { en: "English", fr: "Anglais" }, level: { en: "Intermediate", fr: "Intermédiaire" }, percent: 55 }
+  - { name: "Ewe", level: { en: "Intermediate", fr: "Intermédiaire" }, percent: 55 }
+  - { name: "Kabiyè", level: { en: "Beginner", fr: "Débutant" }, percent: 25 }
+
+interests:
+  - { en: "Reading", fr: "Lecture" }
+  - { en: "Programming", fr: "Programmation" }
+  - { en: "Sport", fr: "Sport" }
+
+versions:
+  creative:                            # main site: /
+    title: { en: "3D motion designer and web & desktop developer", fr: "Motion designer 3D et développeur web & desktop" }
+    tagline:
+      en: "Real-time 3D scenes for the web, and the websites and desktop software around them."
+      fr: "Des scènes 3D temps réel pour le web, et les sites et logiciels desktop qui vont avec."
+    about:
+      en: |
+        I'm an electrical engineer who also builds for screens: Three.js scenes, showcase websites deployed on Vercel, and desktop tools in Java, Python and C++.
+
+        I work well under pressure and I see projects through to delivery.
+      fr: |
+        Je suis ingénieur en génie électrique et je construis aussi pour l'écran : scènes Three.js, sites vitrines déployés sur Vercel, outils desktop en Java, Python et C++.
+
+        Je travaille bien sous pression et je mène les projets jusqu'à leur livraison.
+    scene: glass
+    shape: blob                        # blob | knot
+    mascot: true                       # cursor guide + chat (content/mascot.yaml)
+  engineering:                         # side site: /engineering
+    title: { en: "Electrical engineer: automation and electronics", fr: "Ingénieur en génie électrique : automatisme et électronique" }
+    tagline:
+      en: "Wiring diagrams, PLC programs and embedded systems: designed, simulated, built."
+      fr: "Schémas de câblage, programmes d'automate et systèmes embarqués : conçus, simulés, réalisés."
+    about:
+      en: |
+        Electrical engineer, rigorous and competitive, able to work under pressure and to see projects through. I'm drawn to electronics, artificial intelligence and programming, and I like organising a project and leading it.
+
+        Hands-on experience from an internship in aircraft airworthiness and a training in building electrical installations and solar energy.
+      fr: |
+        Ingénieur en Génie Électrique, rigoureux et compétitif, avec une forte capacité à travailler sous pression et à mener des projets à terme. Passionné par l'électronique, l'intelligence artificielle et la programmation, avec un sens aigu de l'organisation et du leadership.
+
+        Expérience pratique acquise à travers un stage en navigabilité des aéronefs et une formation en électricité bâtiment et énergie solaire.
+    scene: circuit
+    mascot: false

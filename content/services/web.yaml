@@ -1,0 +1,7 @@
+order: 2
+profiles: [creative]
+title: { en: "Web development (full stack)", fr: "Développement web (full stack)" }
+description:
+  en: "Showcase websites built so the owner can edit them, deployed on Vercel."
+  fr: "Sites vitrines conçus pour que leur propriétaire puisse les modifier, déployés sur Vercel."
+tools: ["Full stack", "Vercel"]

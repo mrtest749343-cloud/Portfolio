@@ -1,0 +1,25 @@
+# Cursor guide on the versions where profiles.yaml has mascot: true.
+name: "Volt"
+open: { en: "Chat with Volt", fr: "Discuter avec Volt" }
+hide: { en: "Hide Volt", fr: "Cacher Volt" }
+show: { en: "Show Volt", fr: "Afficher Volt" }
+greeting: { en: "Hi, I'm Volt. Pick a question.", fr: "Salut, moi c'est Volt. Choisissez une question." }
+# Bubble shown when a section reaches the middle of the screen
+sections:
+  hero: { en: "Move the mouse fast: the glass spins.", fr: "Bougez vite la souris : le verre tourne." }
+  about: { en: "The person behind the site.", fr: "La personne derrière le site." }
+  services: { en: "One line per service.", fr: "Une ligne par service." }
+  experience: { en: "Newest first.", fr: "Du plus récent au plus ancien." }
+  projects: { en: "Click a card to open it.", fr: "Cliquez sur une carte pour l'ouvrir." }
+  contact: { en: "This button opens your mail app.", fr: "Ce bouton ouvre votre messagerie." }
+# Chat questions. Answers are built from the rest of content/.
+questions:
+  services: { en: "What do you do?", fr: "Que faites-vous ?" }
+  projects: { en: "Show me the projects", fr: "Montrez-moi les projets" }
+  contact: { en: "How do I reach you?", fr: "Comment vous joindre ?" }
+  other: { en: "What about engineering?", fr: "Et l'ingénierie ?" }
+answers:
+  services: { en: "Here is what I offer:", fr: "Voici ce que je propose :" }
+  projects: { en: "Scrolling you there.", fr: "Je vous y emmène." }
+  contact: { en: "By email:", fr: "Par e-mail :" }
+  other: { en: "There is a separate page for it:", fr: "Il y a une page dédiée :" }

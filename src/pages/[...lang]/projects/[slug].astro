@@ -1,0 +1,44 @@
+---
+// Case study: /projects/<folder-name>/ and /fr/projects/<folder-name>/
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import ProjectIcon from '../../../components/ProjectIcon.astro';
+import Split from '../../../components/Split.astro';
+import { loadSite } from '../../../lib/content.js';
+import { LANGS, DEFAULT_LANG, t, href, versionPath, paragraphs } from '../../../lib/site.js';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return LANGS.flatMap((lang) => projects.map((p) => ({
+    params: { lang: lang === DEFAULT_LANG ? undefined : lang, slug: p.id },
+    props: { lang, id: p.id },
+  })));
+}
+const { lang, id } = Astro.props;
+const site = await loadSite();
+const p = site.projects.find((x) => x.id === id).data;
+const version = p.profiles[0];
+const back = `${href(lang, versionPath(version))}#projects`;
+const title = t(p.title, lang);
+const meta = [t(p.category, lang), t(p.context, lang), p.location, p.year].filter(Boolean);
+---
+<Base site={site} lang={lang} version={version} path={`projects/${id}`} sections={['projects', 'contact']}
+  title={`${title} · ${site.profile.name}`} description={t(p.summary, lang)}>
+  <article class="case">
+    <a class="back" href={back}><span aria-hidden="true">← </span>{t(site.ui.back, lang)}</a>
+    <header class="case-head">
+      <p class="kicker hero-in" style="--d:0">{meta.join(' · ')}</p>
+      <Split as="h1" text={title} start={1} />
+      <p class="tagline hero-in" style="--d:2">{t(p.summary, lang)}</p>
+      {p.url && <p class="hero-in" style="--d:3"><a class="btn btn-accent" href={p.url} target="_blank" rel="noopener">{t(site.ui.visitSite, lang)} <span aria-hidden="true">↗</span></a></p>}
+    </header>
+    {p.cover
+      ? <Image class="case-cover" src={p.cover} alt={title} widths={[800, 1600]} sizes="(max-width: 1100px) 100vw, 1100px" loading="eager" fetchpriority="high" />
+      : <div class="case-logo"><ProjectIcon name={p.icon} /></div>}
+    {p.body && <div class="case-body" data-reveal>{paragraphs(t(p.body, lang)).map((x) => <p>{x}</p>)}</div>}
+    {p.tags.length > 0 && <ul class="tools" data-reveal>{p.tags.map((x) => <li>{x}</li>)}</ul>}
+    {p.gallery.length > 0 &&
+      <div class="gallery">{p.gallery.map((img, i) => <Image data-reveal src={img} alt={`${title}, ${i + 1}`} widths={[600, 1200]} sizes="(max-width: 700px) 100vw, 550px" />)}</div>}
+  </article>
+</Base>

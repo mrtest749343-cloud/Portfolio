@@ -1,0 +1,23 @@
+---
+import Split from './Split.astro';
+import { t } from '../lib/site.js';
+const { lang, profile, ui, v, hasProjects } = Astro.props;
+---
+<section id="hero" class="hero">
+  <canvas class="scene" aria-hidden="true" data-scene={v.scene} data-shape={v.shape}></canvas>
+  <div class="hero-text">
+    <p class="hero-name hero-in" style="--d:0">{profile.name}</p>
+    <Split as="h1" text={t(v.title, lang)} class="hero-title" start={2} />
+    <p class="tagline hero-in" style="--d:6">{t(v.tagline, lang)}</p>
+    <p class="cta hero-in" style="--d:7">
+      {hasProjects && <a class="btn btn-accent" href="#projects">{t(ui.seeWork, lang)}</a>}
+      <a class="btn" href={`mailto:${profile.email}`}>{t(ui.emailMe, lang)}</a>
+    </p>
+  </div>
+  <p class="spin-hint hero-in" style="--d:9" aria-hidden="true">{t(ui.spinHint, lang)}</p>
+</section>
+<script>
+  import { start } from '../three/start.js';
+  const canvas = document.querySelector('canvas.scene');
+  if (canvas) start(canvas);
+</script>

@@ -1,0 +1,59 @@
+---
+import '@fontsource-variable/unbounded';
+import '@fontsource-variable/instrument-sans';
+import '@fontsource-variable/ibm-plex-sans';
+import '@fontsource/chakra-petch/500.css';
+import '@fontsource/chakra-petch/600.css';
+import '@fontsource/chakra-petch/700.css';
+import '../styles/global.css';
+import { t, href, versionPath, LANGS } from '../lib/site.js';
+
+const { site, lang, version, title, description, path = '', sections = [] } = Astro.props;
+const { profile, theme, ui } = site;
+const eng = version === 'engineering' ? theme.engineering : undefined;
+const c = { ...theme.colors, ...eng?.colors };
+const f = { ...theme.fonts, ...eng?.fonts };
+const vars = [
+  `--bg:${c.background}`, `--surface:${c.surface}`, `--primary:${c.primary}`, `--accent:${c.accent}`,
+  `--font-heading:'${f.heading}',system-ui,sans-serif`, `--font-body:'${f.body}',system-ui,sans-serif`,
+].join(';');
+const home = href(lang, versionPath(version));
+const other = LANGS.find((l) => l !== lang);
+---
+<!doctype html>
+<html lang={lang} style={vars}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={c.background} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={href(l, path)} />)}
+    <script is:inline>document.documentElement.classList.add('js')</script>
+  </head>
+  <body data-version={version}>
+    <a class="skip" href="#main">{t(ui.skip, lang)}</a>
+    <header class="nav">
+      <a class="nav-name" href={home}>{profile.name}</a>
+      <nav aria-label="Main">
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list" data-open={t(ui.menu, lang)} data-close={t(ui.close, lang)}>{t(ui.menu, lang)}</button>
+        <ul id="nav-list">
+          {sections.map((s) => <li><a class="nav-link" href={`${home}#${s}`} data-section={s}>{t(ui[s], lang)}</a></li>)}
+        </ul>
+      </nav>
+      <a class="lang" href={href(other, path)} hreflang={other} lang={other} aria-label={other === 'fr' ? 'Version française' : 'English version'}>{other.toUpperCase()}</a>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="footer">
+      {version === 'engineering'
+        ? <a class="footer-switch" href={href(lang)}>{t(ui.toCreative, lang)}</a>
+        : <a class="footer-switch" href={href(lang, 'engineering')}>{t(ui.toEngineering, lang)}</a>}
+      <p>© {new Date().getFullYear()} {profile.name}. {t(ui.rights, lang)}</p>
+    </footer>
+    <script>
+      import '../scripts/motion.js';
+      import '../scripts/menu.js';
+    </script>
+  </body>
+</html>

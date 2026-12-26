@@ -1,0 +1,8 @@
+---
+// Splits a heading into words so each one can rise out of its own mask.
+const { text, as: Tag = 'h2', class: cls, start = 0, ...rest } = Astro.props;
+const words = String(text).split(/\s+/).filter(Boolean);
+---
+<Tag class:list={['split', cls]} data-reveal {...rest}>
+  {words.map((w, i) => <><span class="w"><span style={`--i:${i + start}`}>{w}</span></span>{i < words.length - 1 && ' '}</>)}
+</Tag>

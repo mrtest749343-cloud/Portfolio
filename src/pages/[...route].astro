@@ -1,0 +1,15 @@
+---
+// Home pages: / , /fr/ , /engineering/ , /fr/engineering/
+import Home from '../components/Home.astro';
+import { loadSite } from '../lib/content.js';
+import { LANGS, VERSIONS, DEFAULT_LANG, versionPath } from '../lib/site.js';
+
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) => VERSIONS.map((version) => ({
+    params: { route: [lang === DEFAULT_LANG ? '' : lang, versionPath(version)].filter(Boolean).join('/') || undefined },
+    props: { lang, version },
+  })));
+}
+const site = await loadSite();
+---
+<Home site={site} {...Astro.props} />

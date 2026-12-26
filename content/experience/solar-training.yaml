@@ -1,0 +1,9 @@
+profiles: [engineering]
+role: { en: "Trainee, building electricity and solar energy", fr: "Apprenant, électricité bâtiment et énergie solaire" }
+organization: { en: "Practical training", fr: "Formation pratique" }
+location: "Togo"
+start: "2025-08"
+end: "2025-09"
+description:
+  en: "Practical training covering domestic electrical installation and photovoltaic systems."
+  fr: "Formation pratique couvrant l'installation électrique domestique et les systèmes photovoltaïques."

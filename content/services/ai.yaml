@@ -1,0 +1,7 @@
+order: 9
+profiles: [creative, engineering]
+title: { en: "Artificial Intelligence", fr: "Intelligence Artificielle" }
+description:
+  en: "I use GPT, Claude and DeepSeek for research, code drafts and documentation."
+  fr: "J'utilise GPT, Claude et DeepSeek pour la recherche, les ébauches de code et la documentation."
+tools: ["GPT", "Claude", "DeepSeek"]

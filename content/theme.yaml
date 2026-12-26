@@ -1,0 +1,18 @@
+# Colors (#RRGGBB) drive the CSS, the 3D scenes and the project logos.
+colors:
+  background: "#F4F6FA"   # futurist white
+  surface: "#FFFFFF"      # cards
+  primary: "#0A1F5C"      # deep blue: text, 3D
+  accent: "#FFD100"       # yellow: main button, highlights
+# Font family names. Installed: "Unbounded Variable", "Instrument Sans Variable",
+# "Chakra Petch", "IBM Plex Sans Variable". Another font: npm i @fontsource/<name>,
+# import it in src/layouts/Base.astro, then put its family name here.
+fonts:
+  heading: "Unbounded Variable"        # wide geometric letters: the futurist voice of the 3D site
+  body: "Instrument Sans Variable"     # narrow and calm, so the wide headings stay the loud part
+# /engineering overrides (any subset of colors / fonts)
+engineering:
+  colors: {}
+  fonts:
+    heading: "Chakra Petch"            # squared corners, close to instrument panel and PCB silkscreen lettering
+    body: "IBM Plex Sans Variable"     # drawn for technical documentation

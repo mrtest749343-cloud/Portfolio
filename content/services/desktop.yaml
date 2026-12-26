@@ -1,0 +1,7 @@
+order: 3
+profiles: [creative]
+title: { en: "Desktop Software", fr: "Logiciels Desktop" }
+description:
+  en: "Desktop applications and internal tools in Java, Python and C++."
+  fr: "Applications desktop et outils internes en Java, Python et C++."
+tools: ["Java", "Python", "C++"]

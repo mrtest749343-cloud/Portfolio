@@ -1,0 +1,112 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Hero from './Hero.astro';
+import Split from './Split.astro';
+import ProjectCard from './ProjectCard.astro';
+import Mascot from './Mascot.astro';
+import { t, versionPath, forVersion, byDateDesc, formatMonth, paragraphs } from '../lib/site.js';
+
+const { site, lang, version } = Astro.props;
+const { profile, ui } = site;
+const v = profile.versions[version];
+const services = forVersion(site.services, version);
+const experience = byDateDesc(forVersion(site.experience, version));
+const projects = forVersion(site.projects, version);
+const testimonials = forVersion(site.testimonials, version);
+const sections = ['about', services.length && 'services', experience.length && 'experience', projects.length && 'projects', testimonials.length && 'testimonials', 'contact'].filter(Boolean);
+const num = (id) => String(sections.indexOf(id) + 1).padStart(2, '0');
+const [lead, ...rest] = paragraphs(t(v.about, lang));
+---
+<Base site={site} lang={lang} version={version} path={versionPath(version)} sections={sections}
+  title={`${profile.name} · ${t(v.title, lang)}`} description={t(v.tagline, lang)}>
+
+  <Hero lang={lang} profile={profile} ui={ui} v={v} hasProjects={projects.length > 0} />
+
+  <section id="about" class="section about">
+    <header class="sec-head"><span class="sec-num" data-parallax="0.12" aria-hidden="true">{num('about')}</span><Split text={t(ui.about, lang)} /></header>
+    <div class="about-grid">
+      <div class="about-text">
+        {profile.photo && <Image src={profile.photo} alt={profile.name} width={320} class="photo" data-reveal />}
+        <p class="lead" data-reveal>{lead}</p>
+        {rest.map((p) => <p data-reveal>{p}</p>)}
+      </div>
+      <aside class="about-side" aria-label={`${t(ui.qualities, lang)}, ${t(ui.languages, lang)}`}>
+        {profile.qualities.length > 0 && <div data-reveal>
+          <h3>{t(ui.qualities, lang)}</h3>
+          <ul class="chips">{profile.qualities.map((q, i) => <li style={`--i:${i}`}>{t(q, lang)}</li>)}</ul>
+        </div>}
+        {profile.languages.length > 0 && <div data-reveal>
+          <h3>{t(ui.languages, lang)}</h3>
+          <ul class="bars">{profile.languages.map((l, i) =>
+            <li><span>{t(l.name, lang)} <small>{t(l.level, lang)}</small></span>
+              <span class="bar" role="img" aria-label={`${t(l.level, lang)}, ${l.percent}%`}><span style={`--w:${l.percent / 100};--i:${i}`}></span></span></li>)}
+          </ul>
+        </div>}
+        {profile.interests.length > 0 && <div data-reveal>
+          <h3>{t(ui.interests, lang)}</h3>
+          <ul class="chips">{profile.interests.map((x, i) => <li style={`--i:${i}`}>{t(x, lang)}</li>)}</ul>
+        </div>}
+      </aside>
+    </div>
+  </section>
+
+  {services.length > 0 &&
+    <section id="services" class="section">
+      <header class="sec-head"><span class="sec-num" data-parallax="0.12" aria-hidden="true">{num('services')}</span><Split text={t(ui.services, lang)} /></header>
+      <ol class="services">
+        {services.map((s, i) =>
+          <li class="service" data-reveal>
+            <span class="service-num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{t(s.data.title, lang)}</h3>
+            <p>{t(s.data.description, lang)}</p>
+            <ul class="tools" aria-label="Tools">{s.data.tools.map((x) => <li>{x}</li>)}</ul>
+          </li>)}
+      </ol>
+    </section>}
+
+  {experience.length > 0 &&
+    <section id="experience" class="section">
+      <header class="sec-head"><span class="sec-num" data-parallax="0.12" aria-hidden="true">{num('experience')}</span><Split text={t(ui.experience, lang)} /></header>
+      <ol class="timeline">
+        {experience.map((e) =>
+          <li data-reveal>
+            <p class="when">{formatMonth(e.data.start, lang)} – {e.data.end ? formatMonth(e.data.end, lang) : t(ui.present, lang)}</p>
+            <h3>{t(e.data.role, lang)}</h3>
+            <p class="where">{t(e.data.organization, lang)}{e.data.location && `, ${e.data.location}`}</p>
+            <p>{t(e.data.description, lang)}</p>
+          </li>)}
+      </ol>
+    </section>}
+
+  {projects.length > 0 &&
+    <section id="projects" class="section">
+      <header class="sec-head"><span class="sec-num" data-parallax="0.12" aria-hidden="true">{num('projects')}</span><Split text={t(ui.projects, lang)} /></header>
+      <ul class="projects">
+        {projects.map((p, i) => <li class:list={[{ featured: i === 0 }]} data-reveal style={`--d:${i % 2}`}><ProjectCard project={p} lang={lang} ui={ui} index={i} /></li>)}
+      </ul>
+    </section>}
+
+  {testimonials.length > 0 &&
+    <section id="testimonials" class="section">
+      <header class="sec-head"><span class="sec-num" data-parallax="0.12" aria-hidden="true">{num('testimonials')}</span><Split text={t(ui.testimonials, lang)} /></header>
+      <ul class="quotes">
+        {testimonials.map((q) =>
+          <li data-reveal><blockquote><p>“{t(q.data.quote, lang)}”</p></blockquote>
+            <p class="where">{q.data.author}{q.data.role && `, ${t(q.data.role, lang)}`}</p></li>)}
+      </ul>
+    </section>}
+
+  <section id="contact" class="section contact">
+    <header class="sec-head"><span class="sec-num" data-parallax="0.12" aria-hidden="true">{num('contact')}</span><Split text={t(ui.contact, lang)} /></header>
+    <p class="contact-lead" data-reveal>{t(ui.contactLead, lang)}</p>
+    <a class="contact-mail" href={`mailto:${profile.email}`} data-reveal>{profile.email}</a>
+    <ul class="links" data-reveal>
+      {profile.phone && <li><a href={`tel:${profile.phone.replace(/\s/g, '')}`}>{profile.phone}</a></li>}
+      {profile.links.map((l) => <li><a href={l.url} rel="me noopener" target="_blank">{l.label} <span aria-hidden="true">↗</span></a></li>)}
+      <li><span>{t(profile.location, lang)}</span></li>
+    </ul>
+  </section>
+
+  {v.mascot && site.mascot && <Mascot m={site.mascot} ui={ui} lang={lang} services={services} hasProjects={projects.length > 0} email={profile.email} />}
+</Base>

@@ -1,0 +1,41 @@
+---
+// Cursor guide with a small question-and-answer chat. Answers come from content/, nothing is generated.
+import { t, href } from '../lib/site.js';
+const { m, ui, lang, services, hasProjects, email } = Astro.props;
+const lines = Object.fromEntries(Object.entries(m.sections).map(([k, v]) => [k, t(v, lang)]));
+const questions = ['services', hasProjects && 'projects', 'contact', 'other'].filter(Boolean);
+---
+<div class="volt" aria-hidden="true" data-lines={JSON.stringify(lines)}>
+  <svg viewBox="0 0 48 48" class="volt-body">
+    <path class="volt-shape" d="M24 4c11 0 20 8.5 20 20s-9 20-20 20S4 35.5 4 24 13 4 24 4z" />
+    <ellipse class="volt-shine" cx="16" cy="14" rx="6" ry="3.5" transform="rotate(-30 16 14)" />
+    <g class="volt-eyes"><rect x="15" y="20" width="5" height="9" rx="2.5" /><rect x="28" y="20" width="5" height="9" rx="2.5" /></g>
+  </svg>
+  <p class="volt-bubble"></p>
+</div>
+
+<div class="volt-dock">
+  <button class="volt-open btn btn-accent" type="button" aria-expanded="false" aria-controls="volt-chat">{t(m.open, lang)}</button>
+  <button class="volt-toggle" type="button" aria-pressed="false" data-hide={t(m.hide, lang)} data-show={t(m.show, lang)}>{t(m.hide, lang)}</button>
+</div>
+
+<div id="volt-chat" class="volt-chat" role="dialog" aria-modal="false" aria-labelledby="volt-title" hidden>
+  <div class="volt-head">
+    <p id="volt-title">{m.name}</p>
+    <button class="volt-close" type="button" aria-label={lang === 'fr' ? 'Fermer la discussion' : 'Close the chat'}>×</button>
+  </div>
+  <ol class="volt-log" aria-live="polite">
+    <li class="bot">{t(m.greeting, lang)}</li>
+  </ol>
+  <div class="volt-questions">
+    {questions.map((q) => <button type="button" data-q={q}>{t(m.questions[q], lang)}</button>)}
+  </div>
+  <template data-a="services"><p>{t(m.answers.services, lang)}</p><ul>{services.map((s) => <li>{t(s.data.title, lang)}</li>)}</ul></template>
+  <template data-a="projects"><p>{t(m.answers.projects, lang)}</p></template>
+  <template data-a="contact"><p>{t(m.answers.contact, lang)} <a href={`mailto:${email}`}>{email}</a></p></template>
+  <template data-a="other"><p>{t(m.answers.other, lang)} <a href={href(lang, 'engineering')}>{t(ui.toEngineering, lang)}</a></p></template>
+</div>
+
+<script>
+  import '../scripts/mascot.js';
+</script>

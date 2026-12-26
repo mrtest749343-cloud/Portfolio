@@ -1,0 +1,24 @@
+# Interface labels.
+skip: { en: "Skip to content", fr: "Aller au contenu" }
+menu: { en: "Menu", fr: "Menu" }
+close: { en: "Close", fr: "Fermer" }
+about: { en: "About", fr: "À propos" }
+services: { en: "Services", fr: "Compétences" }
+experience: { en: "Experience", fr: "Expérience" }
+projects: { en: "Projects", fr: "Projets" }
+testimonials: { en: "Testimonials", fr: "Témoignages" }
+contact: { en: "Contact", fr: "Contact" }
+qualities: { en: "Qualities", fr: "Qualités" }
+languages: { en: "Languages", fr: "Langues" }
+interests: { en: "Interests", fr: "Centres d'intérêt" }
+present: { en: "now", fr: "aujourd'hui" }
+seeWork: { en: "See the projects", fr: "Voir les projets" }
+emailMe: { en: "Email me", fr: "M'écrire" }
+contactLead: { en: "For a project, an internship or a job offer, write to me.", fr: "Pour un projet, un stage ou une offre d'emploi, écrivez-moi." }
+viewProject: { en: "Open the project", fr: "Ouvrir le projet" }
+visitSite: { en: "Visit the live site", fr: "Voir le site en ligne" }
+back: { en: "All projects", fr: "Tous les projets" }
+toEngineering: { en: "My other side: electrical engineering, automation, electronics", fr: "Mon autre facette : génie électrique, automatisme, électronique" }
+toCreative: { en: "My 3D, motion and development work", fr: "Mon travail en 3D, motion et développement" }
+rights: { en: "All rights reserved.", fr: "Tous droits réservés." }
+spinHint: { en: "Move the mouse to spin the scene", fr: "Bougez la souris pour faire tourner la scène" }

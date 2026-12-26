@@ -1,0 +1,5 @@
+# Rename to something.yaml to publish. The section appears as soon as one file exists.
+profiles: [creative]
+author: "Client Name"
+role: { en: "CEO, Company", fr: "PDG, Entreprise" }
+quote: { en: "Great work.", fr: "Excellent travail." }

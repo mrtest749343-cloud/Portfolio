@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import ProjectIcon from './ProjectIcon.astro';
+import { t, href } from '../lib/site.js';
+const { project: p, lang, ui, index } = Astro.props;
+const title = t(p.data.title, lang);
+---
+<a class="project" href={href(lang, `projects/${p.id}`)} data-tilt>
+  <div class="project-media">
+    {p.data.cover
+      ? <Image src={p.data.cover} alt="" widths={[400, 800, 1200]} sizes="(max-width: 700px) 100vw, 600px" />
+      : <ProjectIcon name={p.data.icon} />}
+    <span class="project-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+  </div>
+  <div class="project-body">
+    <p class="kicker">{t(p.data.category, lang)}</p>
+    <h3>{title}</h3>
+    <p>{t(p.data.summary, lang)}</p>
+    <span class="more">{t(ui.viewProject, lang)}</span>
+  </div>
+</a>

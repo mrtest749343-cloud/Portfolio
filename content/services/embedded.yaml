@@ -1,0 +1,7 @@
+order: 3
+profiles: [engineering]
+title: { en: "Embedded Systems & Programming", fr: "Systèmes embarqués & Programmation" }
+description:
+  en: "Arduino devices with sensors, displays and alarms, programmed in C and C++."
+  fr: "Montages Arduino avec capteurs, afficheurs et alarmes, programmés en C et C++."
+tools: ["C", "C++", "Arduino", "Python", "Java"]

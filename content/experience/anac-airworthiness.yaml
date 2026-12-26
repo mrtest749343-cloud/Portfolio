@@ -1,0 +1,9 @@
+profiles: [engineering]
+role: { en: "Intern, aircraft airworthiness", fr: "Stagiaire, navigabilité des aéronefs" }
+organization: "Agence Nationale de l'Aviation Civile (ANAC)"
+location: "Lomé, Togo"
+start: "2025-09"     # YYYY-MM
+end: "2025-10"       # remove for "Present"
+description:
+  en: "Hands-on internship on aircraft airworthiness procedures and requirements."
+  fr: "Stage pratique portant sur les procédures et exigences relatives à la navigabilité des aéronefs."
