@@ -1,11 +1,6 @@
 ---
-import '@fontsource-variable/unbounded';
-import '@fontsource-variable/instrument-sans';
-import '@fontsource-variable/ibm-plex-sans';
-import '@fontsource/chakra-petch/500.css';
-import '@fontsource/chakra-petch/600.css';
-import '@fontsource/chakra-petch/700.css';
 import '../styles/global.css';
+import { fontFaceCss, preloadFor } from '../styles/fonts.js';
 import { t, href, versionPath, LANGS } from '../lib/site.js';
 
 const { site, lang, version, title, description, path = '', sections = [], page = 'home' } = Astro.props;
@@ -20,6 +15,7 @@ const vars = [
 const home = href(lang, versionPath(version));
 const other = LANGS.find((l) => l !== lang);
 const v = profile.versions[version];
+const preload = [...new Set(preloadFor([f.heading, f.body]))];
 ---
 <!doctype html>
 <html lang={lang} style={vars}>
@@ -30,6 +26,8 @@ const v = profile.versions[version];
     <meta name="description" content={description} />
     <meta name="theme-color" content={c.background} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {preload.map((url) => <link rel="preload" href={url} as="font" type="font/woff2" crossorigin />)}
+    <style is:inline set:html={fontFaceCss}></style>
     {LANGS.map((l) => <link rel="alternate" hreflang={l} href={href(l, path)} />)}
     <script is:inline>document.documentElement.classList.add('js')</script>
   </head>
@@ -57,8 +55,11 @@ const v = profile.versions[version];
       import '../scripts/motion.js';
       import '../scripts/menu.js';
       import { start } from '../three/start.js';
+      // 3D loads after the page: text, buttons and fonts come first.
       const canvas = document.querySelector('canvas.scene');
-      if (canvas) start(canvas);
+      const idle = (fn) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 300));
+      const go = () => canvas && idle(() => start(canvas));
+      document.readyState === 'complete' ? go() : addEventListener('load', go, { once: true });
     </script>
   </body>
 </html>

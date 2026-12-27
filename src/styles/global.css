@@ -71,8 +71,10 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 /* Hero */
 .hero { position: relative; min-height: 100svh; display: grid; align-items: center; padding: 6rem var(--pad) 5rem; }
 /* The 3D scene is the page background: fixed behind everything, dimmed once the hero is gone so text stays readable. */
-.scene { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; opacity: calc(1 - var(--out, 0) * .62); }
-[data-page='case'] .scene { opacity: .3; }
+.scene { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; opacity: 0; }
+.scene.ready { opacity: calc(1 - var(--out, 0) * .62); animation: scene-in .9s ease-out; }
+[data-page='case'] .scene.ready { opacity: .3; }
+@keyframes scene-in { from { opacity: 0; } }
 /* Engineering only: the PCB traces run under the copy, so a background-colored fade keeps the text readable. */
 [data-version='engineering'] .hero::after {
   content: ''; position: absolute; inset: 0; pointer-events: none;

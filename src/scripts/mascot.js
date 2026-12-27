@@ -43,11 +43,16 @@ if (volt && chat && openBtn && toggle) {
     const pos = { ...target };
     const vel = { x: 0, y: 0 };
     let seen = false;
+    let running = false;
+    const wake = () => { if (!running) { running = true; requestAnimationFrame(tick); } };
     addEventListener('pointermove', (e) => {
       target.x = e.clientX + 26;
       target.y = e.clientY + 22;
       if (!seen) { seen = true; volt.classList.add('on'); say(lines.hero); }
+      wake();
     }, { passive: true });
+    addEventListener('resize', wake);
+    chat.addEventListener('toggle-volt', wake);
     document.addEventListener('pointerleave', () => volt.classList.remove('on'));
     document.addEventListener('pointerenter', () => seen && volt.classList.add('on'));
 
@@ -65,9 +70,12 @@ if (volt && chat && openBtn && toggle) {
       volt.style.setProperty('--stretch', (1 + speed * 0.18).toFixed(3));
       volt.style.setProperty('--ex', `${Math.max(-3, Math.min(3, vel.x * 0.3)).toFixed(1)}px`);
       volt.style.setProperty('--ey', `${Math.max(-3, Math.min(3, vel.y * 0.3)).toFixed(1)}px`);
-      requestAnimationFrame(tick);
+      // Sleep once settled; the next pointer move wakes it.
+      const settled = Math.abs(vel.x) + Math.abs(vel.y) < 0.05 && Math.abs(target.x - pos.x) + Math.abs(target.y - pos.y) < 0.5;
+      if (settled && chat.hidden) running = false;
+      else requestAnimationFrame(tick);
     };
-    requestAnimationFrame(tick);
+    wake();
   }
 
   // Chat
@@ -75,6 +83,7 @@ if (volt && chat && openBtn && toggle) {
     chat.hidden = !open;
     openBtn.setAttribute('aria-expanded', String(open));
     document.body.classList.toggle('volt-chatting', open);
+    chat.dispatchEvent(new Event('toggle-volt'));
     if (open) chat.querySelector('.volt-questions button')?.focus();
     else openBtn.focus();
   };

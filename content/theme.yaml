@@ -6,7 +6,7 @@ colors:
   accent: "#FFD100"       # yellow: main button, highlights
 # Font family names. Installed: "Unbounded Variable", "Instrument Sans Variable",
 # "Chakra Petch", "IBM Plex Sans Variable". Another font: npm i @fontsource/<name>,
-# import it in src/layouts/Base.astro, then put its family name here.
+# add its latin .woff2 file in src/styles/fonts.js, then put its family name here.
 fonts:
   heading: "Unbounded Variable"        # wide geometric letters: the futurist voice of the 3D site
   body: "Instrument Sans Variable"     # narrow and calm, so the wide headings stay the loud part

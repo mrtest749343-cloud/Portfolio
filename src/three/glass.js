@@ -1,7 +1,6 @@
 // Main site background: a refractive glass shape with a field of glass pebbles, blue orbs and yellow rings.
 // The camera travels down through the field as the page scrolls; mouse motion spins everything.
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const DEPTH = 26; // world units travelled from top to bottom of the page
 const rng = (seed) => () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32);
@@ -17,24 +16,51 @@ export function create({ THREE, renderer, scene, camera, colors, mobile, shape }
     attenuationColor: colors.primary.clone().lerp(new THREE.Color(1, 1, 1), 0.6), attenuationDistance: 3,
     clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.2,
   });
+  // Pebbles fake the glass (no transmission pass): one real refractive object per frame is enough.
+  const pebbleMat = new THREE.MeshPhysicalMaterial({
+    color: 0xffffff, roughness: 0.05, metalness: 0, clearcoat: 1, iridescence: 0.4, envMapIntensity: 1.6,
+    transparent: true, opacity: 0.45, depthWrite: false,
+  });
   const blue = new THREE.MeshStandardMaterial({ color: colors.primary, roughness: 0.3, metalness: 0.2 });
   const yellow = new THREE.MeshStandardMaterial({ color: colors.accent, roughness: 0.35, metalness: 0.1 });
 
-  // Hero composition: glass shape, ring and orbs. Blob vertices are displaced on the CPU (indexed so normals stay smooth).
+  // Hero composition: glass shape, ring and orbs.
   const group = new THREE.Group();
   scene.add(group);
   const blob = shape !== 'knot';
-  let geo = blob
+  const geo = blob
     ? new THREE.IcosahedronGeometry(1.25, mobile ? 18 : 36)
     : new THREE.TorusKnotGeometry(0.85, 0.3, mobile ? 140 : 260, mobile ? 20 : 36);
+  // The blob wobbles on the GPU: vertices are pushed along the sphere normal, and the new normal is
+  // rebuilt from two nearby displaced points, so the CPU does no per-vertex work.
+  const uTime = { value: 0 };
   if (blob) {
-    geo.deleteAttribute('normal');
-    geo.deleteAttribute('uv');
-    geo = mergeVertices(geo);
-    geo.computeVertexNormals();
+    glassMat.onBeforeCompile = (shader) => {
+      shader.uniforms.uTime = uTime;
+      shader.vertexShader = shader.vertexShader
+        .replace('#include <common>', `#include <common>
+          uniform float uTime;
+          vec3 wobble(vec3 p) {
+            float k = 1.0 + 0.16 * sin(p.x * 1.7 + uTime * 0.8) * sin(p.y * 2.0 + uTime * 0.6) * sin(p.z * 1.5 + uTime)
+                          + 0.06 * sin(p.x * 3.6 + p.y * 2.3 - uTime * 1.2);
+            return p * k;
+          }`)
+        .replace('#include <beginnormal_vertex>', `
+          float r = length(position);
+          vec3 n0 = position / r;
+          vec3 tg = normalize(cross(n0, abs(n0.y) < 0.99 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0)));
+          vec3 bt = cross(n0, tg);
+          vec3 p0 = wobble(position);
+          vec3 objectNormal = normalize(cross(wobble(normalize(position + tg * 0.01) * r) - p0, wobble(normalize(position + bt * 0.01) * r) - p0));
+          #ifdef USE_TANGENT
+            vec3 objectTangent = vec3(tangent.xyz);
+          #endif`)
+        .replace('#include <begin_vertex>', 'vec3 transformed = p0;');
+    };
+    glassMat.customProgramCacheKey = () => 'wobble';
   }
-  const base = geo.attributes.position.array.slice();
   const glass = new THREE.Mesh(geo, glassMat);
+  glass.frustumCulled = false; // the wobble grows it past its stored bounds
   group.add(glass);
   const back = new THREE.Group();
   const ring = new THREE.Mesh(new THREE.TorusGeometry(1.55, 0.09, 24, 160), yellow);
@@ -54,7 +80,7 @@ export function create({ THREE, renderer, scene, camera, colors, mobile, shape }
   const field = new THREE.Group();
   scene.add(field);
   const kinds = [
-    [mobile ? 3 : 7, () => new THREE.Mesh(new THREE.IcosahedronGeometry(0.35 + rand() * 0.35, 3), glassMat)],
+    [mobile ? 3 : 7, () => new THREE.Mesh(new THREE.IcosahedronGeometry(0.35 + rand() * 0.35, 3), pebbleMat)],
     [mobile ? 5 : 11, () => new THREE.Mesh(new THREE.SphereGeometry(0.08 + rand() * 0.22, 24, 24), blue)],
     [mobile ? 3 : 6, () => new THREE.Mesh(new THREE.TorusGeometry(0.25 + rand() * 0.35, 0.035, 12, 80), yellow)],
   ];
@@ -81,28 +107,18 @@ export function create({ THREE, renderer, scene, camera, colors, mobile, shape }
   camera.add(key, key.target);
   scene.add(camera);
 
-  const pos = geo.attributes.position;
   let wideX = 0, homeY = 0, small = 1;
 
   return {
     resize(aspect) {
       const wide = aspect > 1.1;
-      wideX = wide ? Math.min(3.4, aspect * 1.8) : 0;
+      wideX = wide ? Math.min(2.8, aspect * 1.4) : 0;
       homeY = wide ? 0 : 1.3;
       small = wide ? 0.9 : Math.min(0.75, aspect * 1.1);
       field.scale.setScalar(wide ? 1 : 0.7);
     },
     update(t, spin, scroll) {
-      if (blob) {
-        for (let i = 0; i < pos.count; i++) {
-          const x = base[i * 3], y = base[i * 3 + 1], z = base[i * 3 + 2];
-          const k = 1 + 0.16 * Math.sin(x * 1.7 + t * 0.8) * Math.sin(y * 2.0 + t * 0.6) * Math.sin(z * 1.5 + t * 1.0)
-                      + 0.06 * Math.sin(x * 3.6 + y * 2.3 - t * 1.2);
-          pos.setXYZ(i, x * k, y * k, z * k);
-        }
-        pos.needsUpdate = true;
-        geo.computeVertexNormals();
-      }
+      uTime.value = t;
       const camY = -scroll.page * DEPTH;
       camera.position.y += (camY - camera.position.y) * 0.12;
 
