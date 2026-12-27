@@ -1,4 +1,4 @@
-// Boots the hero scene. Falls back to the CSS hero background when WebGL is unavailable.
+// Boots the fixed background scene. Without WebGL the canvas is removed and the plain page background shows.
 const scenes = { glass: () => import('./glass.js'), circuit: () => import('./circuit.js') };
 
 const hasWebGL = () => {
@@ -38,21 +38,22 @@ export async function start(canvas) {
   };
   new ResizeObserver(resize).observe(canvas);
   resize();
-  canvas.parentElement.classList.add('webgl');
 
   // Mouse motion drives rotation: movement adds angular velocity, friction lets it coast to a stop.
   const spin = { x: 0, y: 0, vx: 0, vy: 0 };
   const frame = (time) => {
     spin.x += spin.vy; spin.y += spin.vx;
     spin.vx *= 0.94; spin.vy *= 0.94;
-    s.update(time / 1000, spin, Math.min(1, scrollY / innerHeight));
+    const max = document.documentElement.scrollHeight - innerHeight;
+    s.update(time / 1000, spin, { hero: Math.min(1, scrollY / innerHeight), page: max > 0 ? Math.min(1, scrollY / max) : 0 });
     renderer.render(scene, camera);
   };
 
-  // Reduced motion: one still frame, re-rendered only on resize.
+  // Reduced motion: one still frame (scenes ease toward their targets, so settle them first), redrawn on resize.
   if (still) {
-    frame(2000);
-    new ResizeObserver(() => frame(2000)).observe(canvas);
+    const settle = () => { for (let i = 0; i < 90; i++) frame(2000); };
+    settle();
+    new ResizeObserver(settle).observe(canvas);
     return;
   }
 
@@ -66,6 +67,5 @@ export async function start(canvas) {
   }, { passive: true });
   document.addEventListener('pointerleave', () => { last = null; });
 
-  // Render only while the hero is on screen.
-  new IntersectionObserver(([e]) => renderer.setAnimationLoop(e.isIntersecting ? frame : null)).observe(canvas);
+  renderer.setAnimationLoop(frame); // browsers pause it in background tabs
 }

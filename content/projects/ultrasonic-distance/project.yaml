@@ -1,11 +1,11 @@
 order: 4
-icon: sensor           # default logo when there is no cover: web, desktop, motion, plc, drone, eye, sensor, chip, mark
+icon: sensor           # default illustration when there is no cover: web, desktop, motion, plc, drone, eye, sensor, chip, mark
 profiles: [engineering]
 title: { en: "Ultrasonic Distance Detector", fr: "Détecteur de distance à ultrasons" }
 category: { en: "Embedded system", fr: "Système embarqué" }
 context: { en: "Arduino project", fr: "Projet Arduino" }
 location: "Lomé, Togo"
 summary:
-  en: "Distance measuring device using an HC-SR04 ultrasonic sensor, with LCD display and proximity alarm."
-  fr: "Réalisation d'un dispositif de mesure de distance utilisant un capteur ultrasonique HC-SR04 avec affichage LCD et alarme de proximité."
+  en: "HC-SR04 distance meter with LCD and proximity alarm."
+  fr: "Mesure de distance HC-SR04 avec écran LCD et alarme de proximité."
 tags: ["Arduino", "HC-SR04", "LCD"]

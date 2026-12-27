@@ -14,11 +14,11 @@ interests: { en: "Interests", fr: "Centres d'intérêt" }
 present: { en: "now", fr: "aujourd'hui" }
 seeWork: { en: "See the projects", fr: "Voir les projets" }
 emailMe: { en: "Email me", fr: "M'écrire" }
-contactLead: { en: "For a project, an internship or a job offer, write to me.", fr: "Pour un projet, un stage ou une offre d'emploi, écrivez-moi." }
-viewProject: { en: "Open the project", fr: "Ouvrir le projet" }
-visitSite: { en: "Visit the live site", fr: "Voir le site en ligne" }
-back: { en: "All projects", fr: "Tous les projets" }
-toEngineering: { en: "My other side: electrical engineering, automation, electronics", fr: "Mon autre facette : génie électrique, automatisme, électronique" }
-toCreative: { en: "My 3D, motion and development work", fr: "Mon travail en 3D, motion et développement" }
+contactLead: { en: "Project, internship or job offer: write to me.", fr: "Projet, stage ou offre d'emploi : écrivez-moi." }
+viewProject: { en: "Open project", fr: "Ouvrir" }
+visitSite: { en: "Live site", fr: "Site en ligne" }
+back: { en: "Projects", fr: "Projets" }
+toEngineering: { en: "Engineering profile", fr: "Profil ingénieur" }
+toCreative: { en: "3D & dev portfolio", fr: "Portfolio 3D & dev" }
 rights: { en: "All rights reserved.", fr: "Tous droits réservés." }
-spinHint: { en: "Move the mouse to spin the scene", fr: "Bougez la souris pour faire tourner la scène" }
+spinHint: { en: "Move the mouse to spin", fr: "Bougez la souris" }

@@ -2,6 +2,6 @@ order: 1
 profiles: [creative]
 title: { en: "3D & Motion Design", fr: "3D & Motion Design" }
 description:
-  en: "Interactive Three.js scenes and animated interfaces for websites, like the one at the top of this page."
-  fr: "Scènes Three.js interactives et interfaces animées pour sites web, comme celle en haut de cette page."
+  en: "Interactive Three.js scenes and animated UI."
+  fr: "Scènes Three.js interactives et UI animées."
 tools: ["Three.js", "WebGL"]   # TODO: add your 3D/motion tools (Blender, After Effects...)

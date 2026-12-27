@@ -23,7 +23,7 @@ const back = `${href(lang, versionPath(version))}#projects`;
 const title = t(p.title, lang);
 const meta = [t(p.category, lang), t(p.context, lang), p.location, p.year].filter(Boolean);
 ---
-<Base site={site} lang={lang} version={version} path={`projects/${id}`} sections={['projects', 'contact']}
+<Base site={site} lang={lang} version={version} path={`projects/${id}`} sections={['projects', 'contact']} page="case"
   title={`${title} · ${site.profile.name}`} description={t(p.summary, lang)}>
   <article class="case">
     <a class="back" href={back}><span aria-hidden="true">← </span>{t(site.ui.back, lang)}</a>
@@ -35,7 +35,7 @@ const meta = [t(p.category, lang), t(p.context, lang), p.location, p.year].filte
     </header>
     {p.cover
       ? <Image class="case-cover" src={p.cover} alt={title} widths={[800, 1600]} sizes="(max-width: 1100px) 100vw, 1100px" loading="eager" fetchpriority="high" />
-      : <div class="case-logo"><ProjectIcon name={p.icon} /></div>}
+      : <div class="case-logo"><ProjectIcon name={p.icon} fit="meet" /></div>}
     {p.body && <div class="case-body" data-reveal>{paragraphs(t(p.body, lang)).map((x) => <p>{x}</p>)}</div>}
     {p.tags.length > 0 && <ul class="tools" data-reveal>{p.tags.map((x) => <li>{x}</li>)}</ul>}
     {p.gallery.length > 0 &&

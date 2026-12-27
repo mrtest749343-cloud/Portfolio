@@ -24,13 +24,13 @@ document.querySelectorAll('main section[id]').forEach((s) => sectionObserver.obs
 if (!still) {
   const parallax = [...document.querySelectorAll('[data-parallax]')];
   const timelines = [...document.querySelectorAll('.timeline')];
-  const hero = document.querySelector('.hero');
   let queued = false;
 
   const onScroll = () => {
     queued = false;
     const vh = innerHeight;
-    if (hero) hero.style.setProperty('--out', Math.min(1, scrollY / vh).toFixed(3));
+    // --out: 0 at the top, 1 once the hero has scrolled away. Dims the background scene and fades the hero text.
+    document.documentElement.style.setProperty('--out', Math.min(1, scrollY / vh).toFixed(3));
     for (const el of parallax) {
       const r = el.getBoundingClientRect();
       if (r.bottom < -vh || r.top > 2 * vh) continue;

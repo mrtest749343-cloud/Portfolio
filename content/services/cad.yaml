@@ -2,6 +2,6 @@ order: 4
 profiles: [engineering]
 title: { en: "3D Modeling / CAD", fr: "Modélisation 3D / CAO" }
 description:
-  en: "Parts, assemblies and drawings in FreeCAD, SolidWorks and AutoCAD."
-  fr: "Pièces, assemblages et plans sous FreeCAD, SolidWorks et AutoCAD."
+  en: "Parts, assemblies and drawings."
+  fr: "Pièces, assemblages et plans."
 tools: ["FreeCAD", "SolidWorks", "AutoCAD"]

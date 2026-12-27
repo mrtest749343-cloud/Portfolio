@@ -2,6 +2,6 @@ order: 2
 profiles: [engineering]
 title: { en: "PLC Automation", fr: "Programmation d'automates (PLC)" }
 description:
-  en: "PLC programs written and simulated in TIA Portal: motor start-up and operation, industrial lines."
-  fr: "Programmes d'automate écrits et simulés sous TIA Portal : démarrage et fonctionnement de moteurs, chaînes industrielles."
+  en: "Motor control and industrial lines, simulated."
+  fr: "Commande de moteurs et chaînes industrielles, simulées."
 tools: ["TIA Portal"]

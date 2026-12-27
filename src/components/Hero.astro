@@ -4,7 +4,6 @@ import { t } from '../lib/site.js';
 const { lang, profile, ui, v, hasProjects } = Astro.props;
 ---
 <section id="hero" class="hero">
-  <canvas class="scene" aria-hidden="true" data-scene={v.scene} data-shape={v.shape}></canvas>
   <div class="hero-text">
     <p class="hero-name hero-in" style="--d:0">{profile.name}</p>
     <Split as="h1" text={t(v.title, lang)} class="hero-title" start={2} />
@@ -16,8 +15,3 @@ const { lang, profile, ui, v, hasProjects } = Astro.props;
   </div>
   <p class="spin-hint hero-in" style="--d:9" aria-hidden="true">{t(ui.spinHint, lang)}</p>
 </section>
-<script>
-  import { start } from '../three/start.js';
-  const canvas = document.querySelector('canvas.scene');
-  if (canvas) start(canvas);
-</script>

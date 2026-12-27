@@ -1,14 +1,14 @@
 # Media: put images in this folder, then e.g.  cover: ./cover.jpg   gallery: [./1.jpg, ./2.jpg]
 # The cover replaces the default logo.
 order: 1
-icon: web           # default logo when there is no cover: web, desktop, motion, plc, drone, eye, sensor, chip, mark
+icon: web           # default illustration when there is no cover: web, desktop, motion, plc, drone, eye, sensor, chip, mark
 profiles: [creative]
 title: { en: "Restaurant & Pharmacy Showcase Website", fr: "Site vitrine restaurant & pharmacie" }
 category: { en: "Web development", fr: "Développement web" }
 context: { en: "Personal project", fr: "Projet personnel" }
 location: "Lomé, Togo"
 summary:
-  en: "Showcase website for a restaurant and a pharmacy, adaptable to any business and hosted on Vercel."
-  fr: "Site vitrine pour restaurant et pharmacie, modifiable pour toute infrastructure et hébergé sur Vercel."
+  en: "Editable showcase site for a restaurant and a pharmacy."
+  fr: "Site vitrine modifiable pour restaurant et pharmacie."
 url: "https://heaven-s-touch-restaurant-vitrine-s.vercel.app/"
 tags: ["Web", "Vercel"]

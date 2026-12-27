@@ -1,11 +1,11 @@
 order: 2
-icon: drone           # default logo when there is no cover: web, desktop, motion, plc, drone, eye, sensor, chip, mark
+icon: drone           # default illustration when there is no cover: web, desktop, motion, plc, drone, eye, sensor, chip, mark
 profiles: [engineering]
 title: { en: "Surveillance Drone", fr: "Drone de surveillance" }
 category: { en: "Robotics & embedded systems", fr: "Robotique & systèmes embarqués" }
 context: { en: "Personal project", fr: "Projet personnel" }
 location: "Lomé, Togo"
 summary:
-  en: "Autonomous drone for area surveillance, with real-time video transmission and remote control."
-  fr: "Conception d'un drone autonome pour la surveillance de zones, avec transmission vidéo en temps réel et contrôle à distance."
+  en: "Autonomous surveillance drone with live video and remote control."
+  fr: "Drone de surveillance autonome, vidéo en direct et contrôle à distance."
 tags: ["Robotics", "Embedded"]

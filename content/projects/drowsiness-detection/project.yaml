@@ -1,11 +1,11 @@
 order: 3
-icon: eye           # default logo when there is no cover: web, desktop, motion, plc, drone, eye, sensor, chip, mark
+icon: eye           # default illustration when there is no cover: web, desktop, motion, plc, drone, eye, sensor, chip, mark
 profiles: [engineering]
 title: { en: "Driver Drowsiness Detection", fr: "Système de détection de somnolence au volant" }
 category: { en: "Embedded system", fr: "Système embarqué" }
 context: { en: "Arduino project", fr: "Projet Arduino" }
 location: "Lomé, Togo"
 summary:
-  en: "Alerts the driver when signs of fatigue appear, using an infrared sensor to track eye blinks and a buzzer alarm."
-  fr: "Système alertant le conducteur en cas de signes de fatigue, utilisant un capteur infrarouge pour le suivi des clignements d'yeux et un buzzer d'alarme."
+  en: "Infrared blink tracking with a buzzer alert for tired drivers."
+  fr: "Suivi des clignements par infrarouge et alarme sonore pour conducteur fatigué."
 tags: ["Arduino", "IR sensor"]

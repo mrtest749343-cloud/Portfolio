@@ -1,11 +1,11 @@
 order: 1
-icon: plc           # default logo when there is no cover: web, desktop, motion, plc, drone, eye, sensor, chip, mark
+icon: plc           # default illustration when there is no cover: web, desktop, motion, plc, drone, eye, sensor, chip, mark
 profiles: [engineering]
 title: { en: "PLC Automation Programs", fr: "Écriture de programmes d'automatisation PLC" }
 category: { en: "Industrial automation", fr: "Automatisme industriel" }
 context: { en: "Engineering office project", fr: "Projet de bureau d'études" }
 location: "Lomé, Togo"
 summary:
-  en: "Study, writing and simulation of automated systems: motor start-up and operation, industrial lines."
-  fr: "Étude, écriture et simulation de systèmes automatisés : démarrage et fonctionnement de moteurs, chaînes d'industrie."
+  en: "Motor start-up and industrial lines, written and simulated."
+  fr: "Démarrage de moteurs et chaînes industrielles, écrits et simulés."
 tags: ["PLC", "TIA Portal"]
